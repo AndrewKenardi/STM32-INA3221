@@ -58,13 +58,13 @@ static HAL_StatusTypeDef setWarningReg(INA3221_HandleTypeDef* s){
 	    if (s->channel[i].criticalAlertAmpLimit < 0.0f) return HAL_ERROR;
 
 	    if (s->channel[i].criticalAlertAmpLimit == 0.0f) {
-	        dataWrite = 0x7FF8;                         // tidak diisi -> nonaktif
+	        dataWrite = 0x7FF8;                         
 	    } else {
 	        float uV = s->channel[i].criticalAlertAmpLimit * s->channel[i].shuntValue * 1e6f;
-	        if (uV >= 163800.0f) return HAL_ERROR;      // melebihi full-scale
+	        if (uV >= 163800.0f) return HAL_ERROR;     
 
 	        uint16_t counts = (uint16_t)(uV / 40.0f + 0.5f);
-	        if (counts == 0) return HAL_ERROR;          // terlalu kecil untuk resolusi
+	        if (counts == 0) return HAL_ERROR;          
 
 	        dataWrite = (uint16_t)shiftLeft3Bit(counts);
 	    }
@@ -79,7 +79,7 @@ static HAL_StatusTypeDef setWarningReg(INA3221_HandleTypeDef* s){
 	    if (s->channel[i].warningAlertAmpLimit < 0.0f) return HAL_ERROR;
 
 	    if (s->channel[i].warningAlertAmpLimit == 0.0f) {
-	        dataWrite = 0x7FF8;                         // tidak diisi -> nonaktif
+	        dataWrite = 0x7FF8;                       
 	    } else {
 	        float uV = s->channel[i].warningAlertAmpLimit * s->channel[i].shuntValue * 1e6f;
 	        if (uV >= 163800.0f) return HAL_ERROR;
